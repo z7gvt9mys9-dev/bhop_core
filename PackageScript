@@ -1,0 +1,20 @@
+# vim: set sts=2 ts=8 sw=2 tw=99 et ft=python:
+import os
+
+builder.SetBuildFolder('package')
+
+metamod_folder = builder.AddFolder(os.path.join('addons', 'metamod'))
+bin_folder = builder.AddFolder(os.path.join('addons', 'bhop_core', 'bin', 'linuxsteamrt64'))
+configs_folder = builder.AddFolder(os.path.join('addons', 'bhop_core', 'configs'))
+
+for cxx_task in MMSPlugin.binaries:
+  if cxx_task.target.platform == 'linux':
+    builder.AddCopy(cxx_task.binary, bin_folder)
+
+vdf_path = os.path.join(builder.sourcePath, 'bhop_core.vdf')
+if os.path.exists(vdf_path):
+  builder.AddCopy(vdf_path, metamod_folder)
+
+cfg_path = os.path.join(builder.sourcePath, 'configs', 'bhop.ini')
+if os.path.exists(cfg_path):
+  builder.AddCopy(cfg_path, configs_folder)

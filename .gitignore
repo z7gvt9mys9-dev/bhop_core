@@ -1,0 +1,14 @@
+# build output
+build_linux/
+build/
+*.o
+*.so
+*.pb.cc
+*.pb.h
+
+# editor / os
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

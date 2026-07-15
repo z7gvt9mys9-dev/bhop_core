@@ -1,0 +1,5 @@
+"Metamod Plugin"
+{
+	"alias"	"bhop_core"
+	"file"	"addons/bhop_core/bin/linuxsteamrt64/bhop_core"
+}

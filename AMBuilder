@@ -1,0 +1,35 @@
+# vim: set sts=2 ts=8 sw=2 tw=99 et ft=python:
+import os
+
+for sdk_target in MMSPlugin.sdk_targets:
+  sdk = sdk_target.sdk
+  cxx = sdk_target.cxx
+  if cxx.behavior == 'gcc':
+    cxx.cxxflags += ['-Wno-invalid-offsetof']
+
+  binary = MMSPlugin.HL2Library(builder, cxx, MMSPlugin.plugin_name, sdk)
+
+  # No netmessages are sent, but SDK entity2 sources include eiface.h which
+  # needs the generated network_connection.pb.h (networkbasetypes is its import).
+  binary.custom = [builder.tools.Protoc(protoc = sdk_target.protoc, sources = [
+    os.path.join(sdk['path'], 'common', 'valveextensions.proto'),
+    os.path.join(sdk['path'], 'common', 'network_connection.proto'),
+    os.path.join(sdk['path'], 'common', 'networkbasetypes.proto'),
+  ])]
+
+  binary.compiler.cxxincludes += [
+    os.path.join(builder.sourcePath, 'src'),
+  ]
+
+  binary.sources += [
+    os.path.join('src', 'bhop_core.cpp'),
+    os.path.join('src', 'schema.cpp'),
+    os.path.join('src', 'vtable_finder.cpp'),
+    os.path.join('src', 'config.cpp'),
+    os.path.join('src', 'events.cpp'),
+    os.path.join('src', 'movement.cpp'),
+    os.path.join('src', 'commands.cpp'),
+  ]
+
+  nodes = builder.Add(binary)
+  MMSPlugin.binaries += [nodes]
